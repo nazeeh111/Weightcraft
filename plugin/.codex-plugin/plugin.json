@@ -1,0 +1,1 @@
+{"name":"weightcraft","version":"0.1.0","description":"Inspect local tensors and test reversible edits against retained predictions.","skills":"./skills/","mcpServers":"./.mcp.json"}

@@ -1,0 +1,11 @@
+{
+  "layers": [{"weight": [[1, 0], [0, 1]], "bias": [0, 0]}],
+  "probes": [[1, 2], [0, 4]],
+  "steps": [
+    {
+      "program": [{"op": "add", "name": "0.weight", "index": [0, 0], "value": 2}],
+      "targets": [[[1, 2], 0]],
+      "retain": [[0, 4]]
+    }
+  ]
+}
