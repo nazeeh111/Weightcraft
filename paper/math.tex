@@ -1,0 +1,16 @@
+\begin{center}
+\small
+\begin{tabular}{lrrrrrrrr}
+\toprule
+&\multicolumn{3}{c}{16 tokens}&\multicolumn{3}{c}{64 tokens}&\multicolumn{2}{c}{Combined}\\
+Condition & Exact & Last & Cap & Exact & Last & Cap & Tokens & Seconds\\
+\midrule
+Thinking & 0 & 0 & 4 & 0 & 0 & 4 & 320 & 1489 \\
+Penalty & 0 & 0 & 4 & 0 & 0 & 4 & 320 & 1320 \\
+Direct & 0 & 0 & 4 & 0 & 3 & 0 & 146 & 727 \\
+Edited, thinking & 0 & 0 & 4 & 0 & 0 & 4 & 320 & 1389 \\
+Edited, direct & 0 & 0 & 4 & 0 & 3 & 0 & 144 & 1003 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent Each cell counts four prompts per limit. Exact requires only the integer. Last is a post hoc terminal-integer check on finished answers. Time includes model startup.

@@ -1,0 +1,163 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.95in,top=0.91in,bottom=0.95in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{RGB}{22,79,101}
+\newcommand{\barcell}[2]{\makebox[90pt][l]{\textcolor{ink}{\rule{#1pt}{6pt}}}\hspace{4pt}\makebox[26pt][r]{#2}}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries What do the right weights reveal?\\[4pt]
+Hidden predictions and selective repair\\[4pt]
+in matched neural classifiers\par}
+\end{center}
+\begin{abstract}
+Two networks can agree on every visible label and disagree under a shift. We ask whether the correct parameter array helps a fixed program predict and change those disagreements. We independently train 256 small classifiers and construct 128 pairs across two architectures and two tasks. In the first task, supplying the partner's weights in place of the target's reduces prediction accuracy by 69.8 and 74.7 percentage points. The repair advantage disappears against a column mask. On a fresh cohort, the desired response retains part of the edited feature. A signed path rule repairs all 1,064 initial errors without new failures on the test grid. Its advantage over a simple score-based editor is only 2.54 and 0.65 points. A fitted probe nearly ties it on one architecture. The contrast with a matched decoy substantially overstates the gain over informative behavioral probes. Separate CPU pilots examine where these findings cease to be informative.
+\end{abstract}
+
+\section{Which information changes the decision?}
+A model may expose only class labels, real-valued scores, or its entire parameterization. These interfaces make different inferences possible. Consider the family
+\[
+ f_b(x,z)={\bf1}\{x+bz\geq0\}.
+\]
+For $|x|\geq0.6$, $|z|\leq0.1$ and $|b|<2$, every member agrees with the sign of $x$. At $(0.15,1)$, the choices $b=1$ and $b=-1$ disagree. Seeing the correct sign of $b$ matters. A constant rule that erases $z$ can still implement the target $f_0$ for both members. Successful repair alone therefore gives weak evidence of understanding a particular model.
+
+Takehi et al.~\cite{sparks} motivate reading, fixing and writing weights. OpenWSP~\cite{openwsp} makes the importance of decoding controls particularly clear. WeightBench~\cite{bench} broadens the scope to constraints and infeasible requests. We study a narrower estimand. Holding a program, query grid and label evidence fixed, how much does substituting a matched checkpoint change its performance? A second comparison asks what remains if the program can instead see scores.
+
+All readers here are explicit numerical programs. The experiments do not measure the ability of an unaided language model to invent a reader. They isolate a setting in which the underlying computation is inspectable. The second task was designed after seeing the mask result on the first. Its checkpoints were newly generated. Neither task is a preregistered population study.
+
+\newpage
+\section{Generation, blinding and evaluation}
+\paragraph{Independent models.}
+The first family has widths $2,16,1$ and ReLU activation. The second has widths $2,12,8,1$ and tanh at both hidden layers. There are no biases. Each checkpoint draws 192 uniform points on $[-1.5,1.5]^2$, a coefficient magnitude uniform on $[0.65,1.4]$ and independent Gaussian weights with standard deviation $0.45$. The training label is the sign of $x+bz$. We assign opposite coefficient signs within a prospective pair. The generator runs 180 full-batch logistic-loss updates of size $0.28$. Training ends before the reader sees any array.
+
+\paragraph{Selection.}
+We require both models to classify the six visible cases $(\pm0.6,\pm0.1)$ and $(\pm1,0)$ by the sign of $x$. On the hidden grid
+\[
+ H=\{(\pm t,\pm1):t\in\{0.15,0.30,0.55,0.80,1.10,1.40\}\},
+\]
+at least a quarter of predictions must differ. The generator uses hidden labels only for eligibility. Each cohort contains 32 accepted pairs per family. All 128 first draws passed. This selection enriches the sample for disagreements. A partner decoy is systematically misleading. This makes the contrast unusually strong.
+
+\paragraph{Access.}
+Within each pair, both target orientations and the order of all conditions are randomized. Every target sees every arm. A separate interpreter receives just a JSON message with coordinates, rule, permitted evidence and, where assigned, arrays. It receives no seeds, filenames, target handles or correctness feedback. Its fixed pure functions do not share past replies. The broker permits zero or six visible observations and one edit proposal, including identity. It records the predictions and proposals, hashes the complete set, then reconstitutes checkpoints for scoring. The published seal detects drift relative to the archived run. The archive supplies no independent timestamp.
+
+\paragraph{Reader.}
+Write $W_1,\ldots,W_L$ for the weight matrices. We ignore activation gates and form a signed path summary
+\[
+ (v_x,v_z)=W_L\cdots W_1,\qquad
+ \widehat b=\frac{v_z}{\max(|v_x|,\epsilon)},\qquad
+ \widehat f(x,z)={\bf1}\{x+\widehat b z\geq0\}.
+\]
+Here $\epsilon$ is $10^{-8}$ for removal and $10^{-6}$ for selective repair. Strict arms perform no fitting or differentiation. In the absence of weights the path rule uses zero slope. With weights it ignores the labels. The weights-only arm explicitly omits them. Hidden-unit permutations act on matching rows and columns of adjacent matrices. We map proposals back to the target basis.
+
+\paragraph{Endpoints.}
+Prediction accuracy compares to the original target. Post-edit accuracy compares to the specified goal. Repairs count errors changed to correct labels. New failures count the reverse transition. We average condition differences over the two sides of each pair and bootstrap 32 pairs with replacement 10,000 times within each family. Intervals are descriptive 2.5 and 97.5 percentiles.
+
+\newpage
+\section{Removing a nuisance feature}
+The first goal is $f_0$. A program with supplied matrix $U_1$ proposes
+$\Delta W_1[:,z]=-U_1[:,z]$. The frozen raw alternative always uses the change from a separate positive-coefficient checkpoint trained with seed 51. A constant bias editor subtracts two from every output score. A layer statistic uses the sign of the first matrix mean. A score reader takes the sign of the difference between the scores at $(0.6,0.1)$ and $(0.6,-0.1)$. Each sign heuristic predicts with unit slope of that sign and shifts the output by minus twice the sign.
+
+\begin{center}
+\small
+\begin{tabular}{lrrrrrrrr}
+\toprule
+&\multicolumn{4}{c}{ReLU}&\multicolumn{4}{c}{Tanh}\\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+Evidence or action & Pred. & Post & Fixed & New & Pred. & Post & Fixed & New\\
+\midrule
+Correct weights &97.9&100&553&0&99.6&100&576&0\\
+Matched decoy &28.1&68.2&107&43&24.9&63.0&54&46\\
+Withheld / identity &64.0&64.0&0&0&62.5&62.5&0&0\\
+Score sign &93.3&65.2&87&68&94.0&62.4&26&27\\
+Layer mean &52.0&65.3&84&64&52.6&62.4&26&27\\
+Constant bias &64.0&65.8&89&62&62.5&62.4&26&27\\
+Raw delta &64.0&64.0&37&37&62.5&62.9&54&48\\
+Column mask &64.0&100&553&0&62.5&100&576&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent Each family contributes 1,536 cases. Prediction and post-edit entries are percentages. Editors without a reader use the withheld prediction. The 553 and 576 initial errors set the respective repair denominators. Matching predictions and outcomes were obtained with weights alone and with permuted weights.
+
+\paragraph{Contrasts.}
+The correct-minus-decoy prediction difference is 69.79 points $[66.54,73.05]$ for ReLU and 74.74 $[71.88,77.34]$ for tanh. Against withheld weights it falls to 33.85 $[32.03,35.55]$ and 37.11 $[35.81,38.41]$. Against score sign it is 4.56 $[3.52,5.73]$ and 5.60 $[4.56,6.51]$. Labels match across partners. Scores need not match.
+
+\paragraph{Why a perfect repair is inconclusive.}
+When $U_1=W_1$, cancellation and masking give exactly the same matrix. We checked array equality for all 128 targets. The inferred slope does no work in this repair. All 18 near-axis retention inputs per model were preserved by both rules. These controls use $|x|\in\{0.35,0.75,1.25\}$ and $z\in\{-0.08,0,0.08\}$. The decoy also preserves them despite its much poorer repair rate. The next experiment protects inputs where $z$ can determine the answer.
+
+\newpage
+\section{Selective repair on unseen checkpoints}
+The fresh cohort has goal $f_{0.4}$. We now scale the existing $z$ column by $0.4/\widehat b$ when $|\widehat b|\geq0.2$ and otherwise abstain. This presumes we know which coordinate matters. The raw baseline adds $-0.6$ times the reference column. The score-sign baseline uses the same scaling rule with a unit signed estimate. Separately, outside strict trials, we fit a linear score through the origin from two observations $s_\pm=s(0.6,\pm0.1)$ using $6(s_+-s_-)/\max(10^{-6},s_++s_-)$ as its slope ratio.
+\begin{figure}[h]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\input{figure.tex}
+\caption{Each bar spans a common 0--100 scale. The mask and raw delta inherit the zero-slope prediction. The score fit uses a more permissive protocol.}
+\end{figure}
+
+\noindent Own weights fix 528 of 528 ReLU errors and 536 of 536 tanh errors with no new failures. The corresponding decoy counts are 273 and 280 repairs with 255 and 254 new failures. Relative to decoys, post-edit gains are 33.20 points $[32.94,33.46]$ and 33.20 $[32.94,33.33]$. Relative to the raw delta they are 33.59 $[31.64,35.55]$ and 35.29 $[33.33,37.24]$.
+
+\paragraph{The stronger comparison.}
+Prediction gains over score sign are 4.43 $[3.39,5.47]$ and 4.30 $[2.99,5.47]$ points. Post-edit gains are 2.54 $[1.63,3.45]$ and 0.65 $[0.13,1.17]$. The ReLU score fit fixes all 528 errors but creates one, leaving a 0.07 point difference $[0,0.20]$. On tanh its extrapolation fails more often. The simple sign rule outperforms that fit.
+
+\paragraph{Retention.}
+For $|x|\in\{0.12,0.24,0.5,0.95,1.55\}$ and $z=\pm0.9$, we protect predictions already correct under the new goal. Own weights retain 843/843 and 844/844. Averaging within targets, masks retain 88.3\% in both families and introduce 128 new hidden errors per family. The score-sign rule retains 98.2\% and 100\%. The exact successes are restricted to these finite grids.
+
+\newpage
+\section{Independent small-scale attempts}
+These CPU pilots follow the eight questions of Takehi et al.~\cite{sparks}. We generated new observations rather than regrading their logs. Each pilot changes the original protocol. In particular we supply explicit programs, use small training budgets and omit frontier-model prompting. Scores are not directly comparable to the original study.
+
+\paragraph{1. Policy identification.}
+Four 500--32--32--5 tanh policies learn synthetic demonstrations of paddle, keeper, maze and crossing behavior. We identify the task by first-layer concentration along an edge or a channel. All 16 assignments across four seeds are correct. The simple observation layouts provide strong shortcuts. The policies were trained by imitation, without the original reinforcement-learning budget.
+
+\paragraph{2. Shape identification.}
+For each seed we train three 160--64--64--144 denoisers with 16 noise levels, each on a single $12\times12$ prototype. A cosine comparison between the centered mean output weights and centered templates gets 12/12. Providing candidate templates makes this easier than open-ended generation.
+
+\paragraph{3. Interior transformer blocks.}
+Two-block, three-head character models see short repeating English, romanized Japanese or code-like strings. Positive value-output trace and a last-block spectral ratio identify 5/12 corpora. The largest trace selects the head with highest shifted attention on a repeated random string in 3/12 cases. The four-seed intervals are 8--83\% and 8--33\%. This is a ranking diagnostic. It does not establish the presence of an induction head.
+
+\paragraph{4. Control.}
+A one-dimensional wall and runway simulator tests 128 starting positions. Replacing constant acceleration with $\operatorname{sign}(-x+32v-1)$ changes success from 0 to 128. Four runs repeat the identical grid and count only once. The simplified dynamics omit the original physics simulator.
+
+\paragraph{5. Written policies.}
+We evaluated fixed spatial ReLU policies in the upstream MinAtar environments~\cite{minatar} with sticky actions, paired seeds 60--79 and a 2,000-step cap. Written versus uniform-action mean returns are 10.75 versus 0.40 on Breakout, 0.70 versus 0 on Seaquest and 9.55 versus 0.20 on Asterix. Paired gain intervals are $[6.4,14.5]$, $[0.4,1.0]$ and $[6.7,12.1]$. No written policy reached the cap. These comparisons do not establish superiority to trained opponents.
+
+\paragraph{6. Go.}
+A hand-written $243$--$512\times6$--$82$ ReLU network rewards adjacency and centrality. It wins 11/20 games against random legal play on a $9\times9$ board, alternating colors with 6.5 komi. We use simple ko and area scoring. Eight games reach 200 plies and count as losses. The bootstrap interval is 35--75\%.
+
+\paragraph{7. Deference.}
+In four pairs of small transformers, frozen input and output maps surround blocks trained to report a fact or repeat a suggestion. Both behaviors separate perfectly on synthetic wrong suggestions. Picking the larger first attention projection norm gives 0/4. Picking greater attention to the suggestion gives 4/4. Reversing the norm convention after observing the data would also give 4/4. These exploratory rules need independent validation.
+
+\newpage
+\section{Math, costs and scope}
+\paragraph{8. Decoding controls.}
+Access to the named Qwen3.5-0.8B and Gemma 3 270M IT weights was unavailable. We ran a locally cached, quantized Qwen3-0.6B instead. Four integer arithmetic prompts each use one matched seed per condition. We scale the feed-forward normalization gains in blocks 15 and 19 by 0.75, changing 2,048 stored floats in a copy. This intervention differs from removing a direction in the original experiment. Sampling uses temperature 0.6, top $k=20$, top $p=0.95$. The decoding-only control increases presence penalty from 0 to 1.5. We open the thinking span or supply an empty closed span. Token caps count as errors regardless of any partial answer.
+\input{math.tex}
+\noindent No sample met the exact format. At 64 tokens the direct mode finished all four prompts in each condition. On the secondary check the edit gained one case and lost one, a paired change of zero points $[-75,75]$. Extra prose and markup affected this score. The tight caps cannot diagnose long reasoning loops.
+
+\paragraph{Additional math control.}
+Four freshly trained two-layer Gemma-architecture models predict one sum token for each of 20 held-out single-digit addition pairs. Doubling the highest-norm column of the last MLP output leaves accuracy at 60/80, with one repair and one new failure. The paired seed interval for the change is $[-3.75,3.75]$ points. This result concerns an artificial vocabulary and a single-token task. The original Gemma math null remains untested on its intended model and dataset.
+
+\paragraph{Cost and interpretation.}
+In selective trials, correct-weight messages average 1,350 and 2,959 bytes. Median worker round trips are 17.9 and 11.6 ms on a shared CPU, excluding checkpoint training and scoring. Queries use six observations per label or score arm and none for weights alone. Scores can expose almost all the information needed by an editor. A causal gain against deliberately opposed decoys need not imply an advantage over a stronger observable interface, a different coordinate system or a richer domain. The small sample of math items supports no capability claim.
+
+\begingroup\footnotesize
+\begin{thebibliography}{9}
+\raggedright
+\setlength{\itemsep}{1pt}
+\bibitem{sparks} R. Takehi, J. Teoh, A. Zhang and O. Khattab.
+\emph{Sparks of Weight-Space Programming: LLMs can natively read \& write neural network weights}. 2026.
+\url{https://rikiyat.github.io/blog/weight-space-programming/}.
+\bibitem{openwsp} OpenWSP contributors. \emph{OpenWSP}. Independent replication code and experiment records. \url{https://github.com/openwsp/openwsp}.
+\bibitem{bench} A. Marasini, B. Khadka and N. Rahimi.
+\emph{WeightBench: Evaluating Language Models as Weight-Space Programmers}.
+\href{https://arxiv.org/abs/2611.18553}{arXiv:2611.18553}, 2026.
+\bibitem{minatar} K. Young and T. Tian.
+\emph{MinAtar: An Atari-Inspired Testbed for Thorough and Reproducible Reinforcement Learning Experiments}.
+\href{https://arxiv.org/abs/1903.03176}{arXiv:1903.03176}, 2019.
+\end{thebibliography}
+\endgroup
+\end{document}

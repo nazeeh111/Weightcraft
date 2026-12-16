@@ -1,0 +1,18 @@
+[
+  {
+    "requested": "Qwen/Qwen3.5-0.8B",
+    "request": "HEAD https://huggingface.co/Qwen/Qwen3.5-0.8B/resolve/main/model.safetensors",
+    "http_status": 403,
+    "proxy_error": "blocked-by-allowlist",
+    "original_evaluation": false,
+    "substitute": "Cached Qwen3-0.6B Q4_K_M, integer arithmetic, local CPU"
+  },
+  {
+    "requested": "google/gemma-3-270m-it",
+    "request": "HEAD https://huggingface.co/google/gemma-3-270m-it/resolve/main/model.safetensors",
+    "http_status": 403,
+    "proxy_error": "blocked-by-allowlist",
+    "original_evaluation": false,
+    "substitute": "New two-layer Gemma-architecture addition models trained locally"
+  }
+]
