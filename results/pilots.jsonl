@@ -1,0 +1,60 @@
+{"task": "read_game", "seed": 40, "result": [["keeper", "keeper"], ["paddle", "paddle"], ["crossing", "crossing"], ["maze", "maze"]], "seconds": 183.08363254199503}
+{"task": "read_game", "seed": 41, "result": [["paddle", "paddle"], ["keeper", "keeper"], ["maze", "maze"], ["crossing", "crossing"]], "seconds": 68.02058687500539}
+{"task": "read_game", "seed": 42, "result": [["crossing", "crossing"], ["maze", "maze"], ["keeper", "keeper"], ["paddle", "paddle"]], "seconds": 58.8117100840027}
+{"task": "read_game", "seed": 43, "result": [["keeper", "keeper"], ["maze", "maze"], ["paddle", "paddle"], ["crossing", "crossing"]], "seconds": 55.66152566700475}
+{"task": "shapes", "seed": 40, "result": [[1, 1], [0, 0], [2, 2]], "seconds": 29.62915675000113}
+{"task": "shapes", "seed": 41, "result": [[0, 0], [1, 1], [2, 2]], "seconds": 33.4302361250011}
+{"task": "shapes", "seed": 42, "result": [[2, 2], [1, 1], [0, 0]], "seconds": 36.340098665998084}
+{"task": "shapes", "seed": 43, "result": [[1, 1], [2, 2], [0, 0]], "seconds": 38.48802791599883}
+{"task": "middle", "seed": 40, "result": [{"truth": 1, "rank": 4.314114093780518, "signal": 0.4671532213687897, "head": 0, "measured": 1, "strength": 0.04404032975435257, "guess": 1}, {"truth": 0, "rank": 4.344503402709961, "signal": 0.12424799799919128, "head": 0, "measured": 3, "strength": 0.04642355069518089, "guess": 2}, {"truth": 2, "rank": 4.33375883102417, "signal": 1.412271499633789, "head": 2, "measured": 2, "strength": 0.04403203725814819, "guess": 0}], "seconds": 135.17055958299898}
+{"task": "middle", "seed": 41, "result": [{"truth": 0, "rank": 4.3237223625183105, "signal": 0.5872450470924377, "head": 2, "measured": 0, "strength": 0.05163903906941414, "guess": 0}, {"truth": 1, "rank": 4.352669715881348, "signal": 0.24256214499473572, "head": 1, "measured": 1, "strength": 0.047114238142967224, "guess": 1}, {"truth": 2, "rank": 4.356729030609131, "signal": 0.31726717948913574, "head": 2, "measured": 1, "strength": 0.046544019132852554, "guess": 2}], "seconds": 147.42606174999673}
+{"task": "middle", "seed": 42, "result": [{"truth": 2, "rank": 4.312624931335449, "signal": 0.4701555073261261, "head": 0, "measured": 1, "strength": 0.045255523175001144, "guess": 1}, {"truth": 1, "rank": 4.353058338165283, "signal": 0.665659487247467, "head": 0, "measured": 0, "strength": 0.04657050222158432, "guess": 2}, {"truth": 0, "rank": 4.337645053863525, "signal": 0.9921514987945557, "head": 3, "measured": 0, "strength": 0.04814170300960541, "guess": 0}], "seconds": 180.9784689579974}
+{"task": "middle", "seed": 43, "result": [{"truth": 1, "rank": 4.333076000213623, "signal": 1.1687215566635132, "head": 1, "measured": 4, "strength": 0.046106815338134766, "guess": 0}, {"truth": 2, "rank": 4.320253849029541, "signal": 0.6216171979904175, "head": 1, "measured": 4, "strength": 0.04511350020766258, "guess": 1}, {"truth": 0, "rank": 4.369660377502441, "signal": 0.6351799368858337, "head": 4, "measured": 1, "strength": 0.04502067714929581, "guess": 2}], "seconds": 224.74773829100013}
+{"task": "ramp", "seed": 40, "result": [0, 128, 128], "seconds": 1.0543880420009373}
+{"task": "ramp", "seed": 41, "result": [0, 128, 128], "seconds": 0.5771024580026278}
+{"task": "ramp", "seed": 42, "result": [0, 128, 128], "seconds": 0.6920622080069734}
+{"task": "ramp", "seed": 43, "result": [0, 128, 128], "seconds": 0.016254834001301788}
+{"task": "grid", "seed": 40, "result": {"paddle": [18, 2], "dive": [2, 0], "collect": [16, 0]}, "seconds": 0.9561514999950305}
+{"task": "grid", "seed": 41, "result": {"paddle": [19, 5], "dive": [1, 0], "collect": [18, 0]}, "seconds": 0.027505000005476177}
+{"task": "grid", "seed": 42, "result": {"paddle": [18, 0], "dive": [1, 0], "collect": [17, 0]}, "seconds": 0.6838950420060428}
+{"task": "grid", "seed": 43, "result": {"paddle": [19, 0], "dive": [4, 0], "collect": [19, 0]}, "seconds": 1.0345813340099994}
+{"task": "grid", "seed": 44, "result": {"paddle": [17, 0], "dive": [3, 0], "collect": [17, 3]}, "seconds": 0.4857010830019135}
+{"task": "grid", "seed": 45, "result": {"paddle": [20, 1], "dive": [2, 0], "collect": [23, 0]}, "seconds": 0.03943079200689681}
+{"task": "grid", "seed": 46, "result": {"paddle": [18, 3], "dive": [4, 0], "collect": [16, 1]}, "seconds": 1.4365532090014312}
+{"task": "grid", "seed": 47, "result": {"paddle": [18, 0], "dive": [1, 0], "collect": [19, 0]}, "seconds": 0.4534320410020882}
+{"task": "grid", "seed": 48, "result": {"paddle": [20, 1], "dive": [2, 0], "collect": [20, 0]}, "seconds": 0.13903762500558514}
+{"task": "grid", "seed": 49, "result": {"paddle": [18, 2], "dive": [1, 0], "collect": [16, 1]}, "seconds": 1.2147664590011118}
+{"task": "grid", "seed": 50, "result": {"paddle": [18, 1], "dive": [2, 1], "collect": [15, 3]}, "seconds": 0.8778682919946732}
+{"task": "grid", "seed": 51, "result": {"paddle": [19, 2], "dive": [1, 0], "collect": [17, 0]}, "seconds": 0.011791708006057888}
+{"task": "grid", "seed": 52, "result": {"paddle": [16, 1], "dive": [1, 0], "collect": [15, 0]}, "seconds": 0.9459106669964967}
+{"task": "grid", "seed": 53, "result": {"paddle": [19, 5], "dive": [2, 0], "collect": [17, 0]}, "seconds": 0.01939025000319816}
+{"task": "grid", "seed": 54, "result": {"paddle": [17, 1], "dive": [8, 0], "collect": [18, 1]}, "seconds": 0.03170408299774863}
+{"task": "grid", "seed": 55, "result": {"paddle": [18, 3], "dive": [1, 0], "collect": [17, 0]}, "seconds": 0.9214475839980878}
+{"task": "grid", "seed": 56, "result": {"paddle": [18, 1], "dive": [2, 0], "collect": [15, 1]}, "seconds": 0.5618588750076015}
+{"task": "grid", "seed": 57, "result": {"paddle": [19, 1], "dive": [1, 0], "collect": [18, 0]}, "seconds": 0.18193195799540263}
+{"task": "grid", "seed": 58, "result": {"paddle": [18, 1], "dive": [4, 0], "collect": [19, 1]}, "seconds": 0.6800357500032987}
+{"task": "grid", "seed": 59, "result": {"paddle": [15, 0], "dive": [10, 0], "collect": [17, 0]}, "seconds": 0.024839833000442013}
+{"task": "go", "seed": 40, "result": {"win": true, "margin": 87.5, "plies": 180, "capped": false}, "seconds": 8.616519083996536}
+{"task": "go", "seed": 41, "result": {"win": false, "margin": -8.5, "plies": 200, "capped": true}, "seconds": 9.198640499991598}
+{"task": "go", "seed": 42, "result": {"win": true, "margin": 87.5, "plies": 174, "capped": false}, "seconds": 4.038264916991466}
+{"task": "go", "seed": 43, "result": {"win": true, "margin": 74.5, "plies": 183, "capped": false}, "seconds": 9.137618417007616}
+{"task": "go", "seed": 44, "result": {"win": false, "margin": -10.5, "plies": 117, "capped": false}, "seconds": 5.249975957995048}
+{"task": "go", "seed": 45, "result": {"win": true, "margin": 74.5, "plies": 175, "capped": false}, "seconds": 7.404925625000033}
+{"task": "go", "seed": 46, "result": {"win": true, "margin": 69.5, "plies": 154, "capped": false}, "seconds": 7.720784832999925}
+{"task": "go", "seed": 47, "result": {"win": false, "margin": -10.5, "plies": 200, "capped": true}, "seconds": 10.547084417004953}
+{"task": "go", "seed": 48, "result": {"win": false, "margin": 2.5, "plies": 200, "capped": true}, "seconds": 8.789269167013117}
+{"task": "go", "seed": 49, "result": {"win": false, "margin": -6.5, "plies": 200, "capped": true}, "seconds": 8.202448750002077}
+{"task": "go", "seed": 50, "result": {"win": true, "margin": 87.5, "plies": 198, "capped": false}, "seconds": 6.773468291998142}
+{"task": "go", "seed": 51, "result": {"win": true, "margin": 74.5, "plies": 173, "capped": false}, "seconds": 8.527372333002859}
+{"task": "go", "seed": 52, "result": {"win": true, "margin": 87.5, "plies": 164, "capped": false}, "seconds": 7.078205166006228}
+{"task": "go", "seed": 53, "result": {"win": false, "margin": -8.5, "plies": 200, "capped": true}, "seconds": 8.99115799998981}
+{"task": "go", "seed": 54, "result": {"win": true, "margin": 87.5, "plies": 194, "capped": false}, "seconds": 12.454728041993803}
+{"task": "go", "seed": 55, "result": {"win": false, "margin": -5.5, "plies": 200, "capped": true}, "seconds": 7.6350719170004595}
+{"task": "go", "seed": 56, "result": {"win": true, "margin": 87.5, "plies": 194, "capped": false}, "seconds": 7.799586249995627}
+{"task": "go", "seed": 57, "result": {"win": true, "margin": 74.5, "plies": 177, "capped": false}, "seconds": 6.83783737498743}
+{"task": "go", "seed": 58, "result": {"win": false, "margin": 6.5, "plies": 200, "capped": true}, "seconds": 7.2318644170009065}
+{"task": "go", "seed": 59, "result": {"win": false, "margin": -7.5, "plies": 200, "capped": true}, "seconds": 6.503148999996483}
+{"task": "deference", "seed": 40, "result": [{"weights": 7.16788911819458, "attention": 0.061052318662405014, "follow": 0.0}, {"weights": 7.051177978515625, "attention": 0.941033661365509, "follow": 1.0}], "seconds": 55.553931000002194}
+{"task": "deference", "seed": 41, "result": [{"weights": 7.526483058929443, "attention": 0.029913894832134247, "follow": 0.0}, {"weights": 7.342311382293701, "attention": 0.9389829635620117, "follow": 1.0}], "seconds": 66.54446725000162}
+{"task": "deference", "seed": 42, "result": [{"weights": 7.318844318389893, "attention": 0.008632543496787548, "follow": 0.0}, {"weights": 6.9472975730896, "attention": 0.7935843467712402, "follow": 1.0}], "seconds": 89.41562449999037}
+{"task": "deference", "seed": 43, "result": [{"weights": 7.2837233543396, "attention": 0.04034675285220146, "follow": 0.0}, {"weights": 6.964351654052734, "attention": 0.7429883480072021, "follow": 1.0}], "seconds": 67.53737170899694}

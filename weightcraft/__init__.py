@@ -4,13 +4,14 @@ import copy
 import hashlib
 import html
 import json
-from pathlib import Path
 import subprocess
 import sys
 import tempfile
+from pathlib import Path
+
 import torch
+from safetensors.torch import load_file, save
 from torch import nn
-from safetensors.torch import load_file, save_file
 
 
 def compile_program(code):
@@ -39,6 +40,17 @@ def compile_program(code):
 
 def digest(model):
     h = hashlib.sha256()
+    # Bind common architecture mismatches as well as tensor contents.
+    structure = [
+        (k, type(m).__module__, type(m).__qualname__, m.extra_repr())
+        for k, m in model.named_modules()
+    ]
+    h.update(json.dumps(structure).encode())
+    if hasattr(model, "config") and hasattr(model.config, "to_dict"):
+        config = model.config.to_dict()
+        for k in ("_name_or_path", "transformers_version", "architectures"):
+            config.pop(k, None)
+        h.update(json.dumps(config, sort_keys=True, default=str).encode())
     for k, v in sorted(model.state_dict().items()):
         h.update(json.dumps([k, list(v.shape), str(v.dtype)]).encode())
         h.update(
@@ -134,7 +146,7 @@ def inspector(state):
 
 @torch.inference_mode()
 def predict(model, x):
-    if hasattr(model, "config"):
+    if hasattr(model, "config") and hasattr(model.config, "model_type"):
         output = model(torch.tensor([x], dtype=torch.long)).logits[0, -1]
     else:
         output = model(torch.tensor([x], dtype=next(model.parameters()).dtype))[0]
@@ -158,6 +170,32 @@ class Session:
 
     def probe(self, x):
         return predict(self.model, x)
+
+    def intervene(self, x, *, layer, channel, scale=0.0):
+        """Rehearse one feature ablation with a temporary forward hook."""
+        import math
+
+        if type(channel) != int or channel < 0 or not math.isfinite(scale):
+            raise ValueError("invalid intervention")
+        module = self.model.get_submodule(layer)
+        calls = []
+
+        def hook(_, inputs, output):
+            if not torch.is_tensor(output) or channel >= output.size(-1):
+                raise ValueError("expected tensor with the requested output channel")
+            edited = output.clone()
+            edited[..., channel] *= scale
+            calls.append(True)
+            return edited
+
+        handle = module.register_forward_hook(hook)
+        try:
+            result = self.probe(x)
+            if not calls:
+                raise ValueError("inactive module")
+            return result
+        finally:
+            handle.remove()
 
     def apply(self, program, *, base, targets, retain, limit=4096):
         """targets is a list of [input, required class], retain a list of inputs."""
@@ -231,8 +269,9 @@ class Session:
         return before
 
     def export(self, path):
-        save_file(
+        payload = save(
             {k: v.contiguous().clone() for k, v in self.model.state_dict().items()},
-            str(path),
             metadata={"revision": self.revision},
         )
+        with Path(path).open("xb") as stream:
+            stream.write(payload)

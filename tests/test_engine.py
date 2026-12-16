@@ -1,10 +1,12 @@
 import json
 from pathlib import Path
+
 import pytest
 import torch
+
 import weightcraft as wc
-from weightcraft.cli import local, run
 from research.trial import Meter, train
+from weightcraft.cli import local, run
 
 job = json.loads(Path("examples/repair.json").read_text())
 
@@ -106,3 +108,28 @@ def test_meter():
     m.apply(["none", []])
     with pytest.raises(ValueError):
         m.apply(["mask", []])
+
+
+def test_intervention_cleanup_and_compatibility(tmp_path):
+    s = session()
+    base = s.revision
+    assert s.intervene([1, 2], layer="0", channel=1) == 0
+    with pytest.raises(ValueError):
+        s.intervene([1, 2], layer="0", channel=2)
+    assert s.probe([1, 2]) == 1 and s.revision == base
+    assert wc.digest(torch.nn.Sequential(s.model, torch.nn.Tanh())) != wc.digest(
+        torch.nn.Sequential(s.model, torch.nn.ReLU())
+    )
+    s.export(tmp_path / "dense.safetensors")
+    assert wc.digest(wc.load_safe(s.model, tmp_path / "dense.safetensors")) == base
+    with pytest.raises(FileExistsError):
+        s.export(tmp_path / "dense.safetensors")
+
+
+def test_reject_drift():
+    s = session()
+    s.apply(**job["steps"][0], base=s.revision)
+    with torch.no_grad():
+        s.model[0].bias.add_(1)
+    with pytest.raises(ValueError):
+        s.rollback()

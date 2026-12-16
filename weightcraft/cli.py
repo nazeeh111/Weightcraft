@@ -30,6 +30,9 @@ def run(job, rollback=False, export=None, remote=False):
     report = dict(
         initial=session.revision, before=list(map(session.probe, probes)), events=[]
     )
+    report["interventions"] = [
+        session.intervene(**req) for req in job.get("interventions", [])
+    ]
     for step in job.get("steps", []):
         if set(step) - {"base", "targets", "retain", "program", "head"} or (
             "head" in step
@@ -54,24 +57,18 @@ def run(job, rollback=False, export=None, remote=False):
             session.rollback()
     report.update(final=session.revision, outputs=list(map(session.probe, probes)))
     if export and all(e["status"] == "applied" for e in report["events"]):
-        from safetensors.torch import save
-
         out = local(export) if remote else Path(export)
         if out.suffix != ".safetensors":
             raise ValueError("require .safetensors")
-        payload = save(
-            {k: v.contiguous().clone() for k, v in session.model.state_dict().items()},
-            metadata={"revision": session.revision},
-        )
-        with out.open("xb") as stream:
-            stream.write(payload)
+        session.export(out)
         report["export"] = str(out)
     return report
 
 
 def inventory(name, output=None):
-    from . import inspect_state, inspector
     from safetensors.torch import load_file
+
+    from . import inspect_state, inspector
 
     data = load_file(str(name))
     if output:

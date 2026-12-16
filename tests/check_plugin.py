@@ -1,6 +1,9 @@
 """Pass the plugin directory actually installed by Codex."""
 
-import json, subprocess, sys, tempfile
+import json
+import subprocess
+import sys
+import tempfile
 from pathlib import Path
 
 plugin = Path(sys.argv[1])
