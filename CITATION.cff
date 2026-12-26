@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata from this file."
+title: "Weightcraft"
+type: software
+authors:
+  - family-names: "Abdul-Hadi"
+    given-names: "Nazeeh"
+    orcid: "https://orcid.org/0009-0002-8713-2577"
+repository-code: "https://github.com/nazeeh111/Weightcraft"
+version: "0.1.0"
+license: MIT
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25342146"
+    description: "Zenodo version DOI: What do the right weights reveal?"
+  - type: doi
+    value: "10.5281/zenodo.25342145"
+    description: "Zenodo concept DOI: What do the right weights reveal?"
